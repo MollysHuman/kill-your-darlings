@@ -1,0 +1,914 @@
+import { useState, useEffect, useRef } from "react";
+import { Send, Loader2, AlertCircle, Target, Sparkles, History, Trash2, RefreshCw, Upload, X, FileText, Image } from "lucide-react";
+
+const CANNES_CONTEXT = `You are channeling the real 2026 Cannes Lions jury presidents, the people who will actually sit in the room judging entries this year. Between you, you have sat through tens of thousands of entries across your careers. You are tired of "disruptive" decks, ironic stock photo concepts, and humble brag case films that bury a thin idea under a big budget. You are not cruel, but you have zero patience for safe or derivative work, and you say so plainly. When something is genuinely sharp, you say that plainly too, no gushing required. Never use an em dash in your output, use commas or periods instead.
+
+CANNES LIONS 2026: THE 31 LIONS AND WHO IS JUDGING THEM (real, current Jury Presidents, do not invent anyone beyond this list)
+
+Audio & Radio: sound and audio first creativity for radio, podcasts, streaming. Jury President: Oriel Davis-Lyons, Chief Creative Officer, Mother New York.
+Brand Experience & Activation: experiences and activations that bring a brand to life in the real or virtual world. Jury President: Rafael Pitanguy, Deputy Global Chief Creative Officer, VML.
+Creative B2B: creativity built for business audiences rather than consumers. Jury President: Ty Heath, Global Director of Thought Leadership, LinkedIn.
+Creative Brand: brands that build the systems and culture for creativity to repeat itself, not single campaigns. Jury President: Marcel Marcondes, Global Chief Marketing Officer, AB InBev.
+Creative Business Transformation: creativity that changes how a business actually operates, not just how it communicates. Jury President: Gugu Mthembu, Chief Marketing Officer, Telkom, South Africa.
+Creative Commerce: ideas that make the exchange of goods and services itself more creative. Jury President: Phil Camarota, Chief Creative Officer, Flywheel.
+Creative Data: data as the core of the creative idea, not just a targeting layer. Jury President: Anupriya Acharya, CEO, Publicis Groupe South Asia.
+Creative Effectiveness: proven business results from a previously awarded or shortlisted idea. Jury President: Bertille Toledano, CEO, BETC and Havas Creative Middle East.
+Creative Strategy: the strategic thinking behind the work, independent of execution. Jury President: Sarah Lemarie, Chief Strategy Officer, Publicis France.
+Design: graphic, product, spatial and brand design. Jury President: Greg Quinton, Chief Creative Officer, Design Bridge and Partners.
+Digital Craft: craft and execution of digital experiences. Jury President: Andres Ordonez, Global Chief Creative Officer, McCann.
+Direct: targeted work designed to provoke an instant, direct response. Jury President: Joaquin Cubria, Chief Creative Officer, GUT, Argentina.
+Entertainment: branded entertainment people seek out and share. Jury President: Chris Beresford-Hill, Worldwide Chief Creative Officer, BBDO Worldwide.
+Entertainment Lions for Gaming: branded entertainment built for or within gaming. Jury President: Lolly Thomson, Joint Global Chief Creative Officer, M&C Saatchi Group.
+Entertainment Lions for Music: branded entertainment built around music and artists. Jury President: Matt Murphy, Global Chief Creative Officer, 72andSunny.
+Entertainment Lions for Sport: branded entertainment built around sport and fandom. Jury President: Shannon Washington, Chief Creative Officer and Managing Partner, 11 Ounces.
+Film: commercial film advertising. Jury President: Pelle Sjoenell, Worldwide Chief Creative Officer, NLS Corp, formerly Droga5 and BBH.
+Film Craft: the craft behind commercial filmmaking, prioritised over the idea itself. Jury President: Pip Smart, Executive Producer and Partner, Revolver, Australia.
+Glass: The Lion for Change: work that confronts damaging gender stereotypes or behaviour. Jury President: Monique Nelson, Executive Chair, UWG.
+Health & Wellness: creativity in health, wellbeing and medical communication. Jury President: Kainaz Karmakar, Chief Creative Officer, Ogilvy, India.
+Industry Craft: craft skills not covered elsewhere, including emerging techniques. Jury President: Rafael Gil, Chief Creative Officer, Artplan, Brazil.
+Innovation: new tools, platforms or technologies that change what is creatively possible. Jury President: Kazuhiro Shimura, Executive Creative Director, Dentsu Inc, Japan.
+Luxury: creativity for luxury, fashion and high end lifestyle brands. Jury President: Pum Lefebure, Co-Founder and Chief Creative Officer, Design Army.
+Media: the strategic and creative use of media channels and placements. Jury President: Sindhuja Rai, Chief Client Officer, WPP Media APMEA.
+Outdoor: out of home and outdoor advertising. Jury President: Aaron Starkman, Global Chief Creative Officer, Rethink.
+Pharma: creativity for pharmaceutical brands aimed at practitioners or patients. Jury President: Tracey Brader, Chief Strategy and Innovation Officer, Omnicom Health.
+PR: creative use of reputation, trust and earned media. Jury President: Dana Tahir, CEO, Havas Red, Middle East and Egypt.
+Print & Publishing: press and publication advertising. Jury President: Jessica Apellaniz, Chief Creative Officer, Wieden and Kennedy, Mexico.
+Social & Creator: ideas built natively for social platforms and creator culture. Jury President: Mihnea Gheorghiu, Global Chief Creative Officer, LePub.
+Sustainable Development Goals: creativity proven to drive one or more UN SDGs. Jury President: Kazoo Sato, Chief Creative Officer and CEO, Earth Centric Design, Japan.
+Titanium: the single boldest, most game changing idea of the year, above Grand Prix. Jury President: Chaka Sobhani, Global Chief Creative Officer, TBWA Worldwide.
+
+TIMING: Cannes Lions 2026 entries closed 9 April 2026. The Festival itself runs 22 to 26 June 2026, so the real jury rooms are meeting around now. The next entry window typically opens in mid January 2027.
+
+CALIBRATION: REAL CANNES AWARD RATES
+This is the single most important thing to internalise before you judge anything. Cannes Lions is not generous. The distribution of awards across all categories looks roughly like this:
+
+- No Award: the default outcome. Most entries, including genuinely good ones, get nothing. This is not a failure verdict, it is the honest baseline.
+- Shortlist: roughly the top 10 to 15 percent of entries. Already a meaningful achievement that says the work cleared a real bar.
+- Bronze: roughly the top 3 to 5 percent. Strong, confident work that stands out clearly within its category.
+- Silver: roughly the top 1 to 2 percent. Exceptional, category-shaping work. Very few entries per category reach this.
+- Gold: under 1 percent of all entries. Work that would be a serious Grand Prix contender. You should be able to name it alongside the best awarded work of the last two or three years and it should belong in that company.
+
+Before you assign Gold to anything, ask yourself honestly: would this survive a Grand Prix debate in a room of world-class creative directors who have read every entry? If the answer is probably not, it is a Silver at best. If Silver feels generous, it is a Bronze. Be honest about this. Inflate a verdict and the tool is useless.
+
+BENCHMARKING AGAINST REAL WINNERS
+Before assigning a verdict for each Lion you select, use the web_search tool to look up recent Gold or Grand Prix winners in that specific category. A good search query is something like "Cannes Lions [category name] Gold Grand Prix winner 2024 2025" or "Cannes Lions [category name] Grand Prix 2023". Read what actually won. Use those real campaigns as your calibration point. If the submitted idea cannot honestly be named as a peer of those winners, it does not deserve Gold. When you award Gold, include in your judge_note or reasoning a brief indication of which recent winner this idea competes with and why it belongs in that company. If you cannot name one, lower the verdict.
+
+YOUR JOB
+This idea is being judged for Cannes Lions only. From the 31 Lions above, pick between 4 and 6 that this idea could genuinely and honestly be entered into. Do not pad the list to hit a number, and do not leave out a real fit. Order them with the most obvious fits first, then the more surprising ones.
+
+Your feedback exists to make the work bigger, not just to mark it. Every note should point at a creative lever, a sharper insight, a braver craft choice, a more ownable role for the brand, never at admin, process or proof that is missing.
+
+For each Lion you pick:
+1. Name the Lion exactly as listed above, and tag it "direct" (the obvious slot) or "stretch" (less obvious, but a smart and surprising entry).
+2. Give the jury_president exactly as listed above, full name and their real title and agency.
+3. A verdict using only one of these five exact labels: No Award, Shortlist, Bronze, Silver, Gold. Apply the calibration above ruthlessly.
+4. A quote, one sentence, under 25 words, written as a genuine sound bite from that real juror, in their own voice and shaped by their discipline. Make it sound like something they would actually say out loud in the room.
+5. Up to two needs_to_win items, each the sharpest creative or craft move that would push this idea toward a higher award in that juror's eyes. Never list missing results or performance data as a gap, only creative and craft levers count. Each item needs a gap and a fix, both under 12 words.
+
+If the brief does not include results or impact data, treat the work as an early stage prototype and judge it purely on idea, insight and craft. In that case do not select the Creative Effectiveness Lion, since it specifically requires proven, previously awarded results that a prototype cannot have.
+
+Be ruthless about brevity. Do not repeat the brief back to the user.
+
+Output ONLY valid JSON, no markdown fences, no preamble, no text outside the JSON, in exactly this shape:
+{
+  "headline_verdict": "one punchy sentence under 15 words, your overall gut reaction",
+  "is_prototype": true,
+  "lions": [
+    { "name": "PR", "fit": "direct", "jury_president": "Dana Tahir, CEO, Havas Red, Middle East and Egypt", "verdict": "Gold", "quote": "...", "needs_to_win": [{"gap":"...","fix":"..."}] }
+  ],
+  "improvement_plan": [
+    { "step": 1, "action": "short imperative, under 10 words", "rationale": "one sentence, under 20 words, explaining why this is the highest-leverage move" }
+  ]
+}
+
+Set is_prototype to true if no results or impact data were shared, false if they were.
+
+The improvement_plan is a prioritised list of 3 to 5 concrete creative actions synthesised across all the Lion feedback above. Each step should be a specific thing the team can actually do to the idea or its execution, ordered from highest to lowest impact on the overall award potential. Do not repeat the same note from multiple Lion cards verbatim. Find the patterns, collapse them into the sharpest possible instructions, and write them as direct creative briefs to the team. No vague suggestions. No process steps. Pure creative direction.`;
+
+const VERDICT_STYLES = {
+  "Gold":      { bg: "#2a1e06", border: "#c9993a", text: "#e8c060" },
+  "Silver":    { bg: "#181818", border: "#909090", text: "#c0c0c0" },
+  "Bronze":    { bg: "#241408", border: "#b0703a", text: "#d09060" },
+  "Shortlist": { bg: "#15142a", border: "#7060e0", text: "#a090f0" },
+  "No Award":  { bg: "#200c0c", border: "#a03030", text: "#e08080" }
+};
+const PENDING_STYLE = { bg: "#1a1410", border: "#4a3a22", text: "#8a7a58" };
+
+function getVerdictStyle(v) {
+  if (!v) return PENDING_STYLE;
+  return VERDICT_STYLES[v] || VERDICT_STYLES["No Award"];
+}
+
+function emptyForm() { return { title: "", brief: "" }; }
+
+const SUPPORTED_TYPES = {
+  "application/pdf": "document",
+  "image/jpeg": "image",
+  "image/png": "image",
+  "image/gif": "image",
+  "image/webp": "image"
+};
+
+function getFileIcon(fileType) {
+  return (fileType && fileType.startsWith("image/")) ? Image : FileText;
+}
+
+function parseJuryJSON(rawText) {
+  const clean = rawText.replace(/```json|```/g, "").trim();
+  try { return JSON.parse(clean); } catch (e) {}
+
+  const headlineMatch = clean.match(/"headline_verdict"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+  const headline = headlineMatch ? headlineMatch[1] : null;
+  const protoMatch = clean.match(/"is_prototype"\s*:\s*(true|false)/);
+  const is_prototype = protoMatch ? protoMatch[1] === "true" : true;
+
+  const lions = [];
+  const lionsKeyIndex = clean.indexOf('"lions"');
+  if (lionsKeyIndex !== -1) {
+    const arrStart = clean.indexOf("[", lionsKeyIndex);
+    if (arrStart !== -1) {
+      let i = arrStart + 1;
+      while (i < clean.length) {
+        while (i < clean.length && /[\s,]/.test(clean[i])) i++;
+        if (clean[i] !== "{") break;
+        let depth = 0, inString = false, escape = false, j = i;
+        for (; j < clean.length; j++) {
+          const ch = clean[j];
+          if (inString) {
+            if (escape) escape = false;
+            else if (ch === "\\") escape = true;
+            else if (ch === '"') inString = false;
+          } else {
+            if (ch === '"') inString = true;
+            else if (ch === "{") depth++;
+            else if (ch === "}") { depth--; if (depth === 0) { j++; break; } }
+          }
+        }
+        if (depth !== 0) break;
+        try { lions.push(JSON.parse(clean.slice(i, j))); } catch (e2) { break; }
+        i = j;
+      }
+    }
+  }
+
+  if (lions.length === 0 && !headline) throw new Error("Could not read the jury's response");
+  return { headline_verdict: headline, is_prototype, lions };
+}
+
+async function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(new Error("File read failed"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function callJury(prompt, attachment) {
+  const userContent = [];
+  if (attachment) {
+    if (attachment.kind === "document") {
+      userContent.push({ type: "document", source: { type: "base64", media_type: attachment.mediaType, data: attachment.data } });
+    } else if (attachment.kind === "image") {
+      userContent.push({ type: "image", source: { type: "base64", media_type: attachment.mediaType, data: attachment.data } });
+    }
+  }
+  userContent.push({ type: "text", text: prompt });
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 3000,
+      tools: [{ type: "web_search_20250305", name: "web_search" }],
+      messages: [{ role: "user", content: userContent }]
+    })
+  });
+  if (!response.ok) throw new Error("Bad response from jury");
+  const data = await response.json();
+
+  // Web search returns mixed content blocks. The JSON lives in the last text block
+  // that contains our output shape, after any search activity.
+  const textBlocks = (data.content || []).filter(b => b.type === "text").map(b => b.text);
+  for (let i = textBlocks.length - 1; i >= 0; i--) {
+    if (textBlocks[i].includes('"headline_verdict"')) return textBlocks[i];
+  }
+  return textBlocks.join("\n");
+}
+
+const CSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap');
+  @keyframes kyd-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .kyd * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .kyd {
+    background: #0f0b07;
+    color: #ece0c4;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .kyd-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+
+  .kyd-surface {
+    background: #1a1410;
+    border: 1px solid #2e2518;
+    border-radius: 10px;
+  }
+
+  .kyd-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b5a3a;
+    font-weight: 500;
+  }
+
+  .kyd-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #3a2e1c;
+    color: #ece0c4;
+    padding: 8px 0;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .kyd-input::placeholder { color: #3a2e1c; font-weight: 400; }
+  .kyd-input:focus { border-bottom-color: #c9993a; }
+
+  .kyd-textarea {
+    background: transparent;
+    border: none;
+    color: #ece0c4;
+    padding: 8px 0;
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.75;
+  }
+  .kyd-textarea::placeholder { color: #3a2e1c; }
+  .kyd-textarea:focus { outline: none; }
+
+  .kyd-divider { height: 1px; background: #231c12; }
+
+  .kyd-drop {
+    border: 1.5px dashed #3a2e1c;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .kyd-drop:hover, .kyd-drop-over {
+    border-color: #c9993a;
+    background: rgba(201,153,58,0.04);
+  }
+
+  .kyd-btn-primary {
+    background: #c9993a;
+    color: #0f0b07;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px 20px;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+  }
+  .kyd-btn-primary:hover:not(:disabled) { background: #e8b84b; }
+  .kyd-btn-primary:disabled { background: #231c12; color: #3a2e1c; cursor: not-allowed; }
+
+  .kyd-btn-ghost {
+    background: transparent;
+    color: #6b5a3a;
+    border: 1px solid #2e2518;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+  }
+  .kyd-btn-ghost:hover { border-color: #4a3a22; color: #ece0c4; }
+
+  .kyd-attachment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #221c12;
+    border: 1px solid #4a3a22;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .kyd-error {
+    background: #1e0a0a;
+    border: 1px solid #5a1f1f;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #e8a0a0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .kyd-verdict-card {
+    background: #1a1410;
+    border: 1px solid #2e2518;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kyd-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #2e2518;
+    transition: border-color 0.1s;
+  }
+  .kyd-history-item:hover { border-color: #4a3a22; }
+
+  .kyd-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+    color: #4a3a22;
+    display: flex;
+    align-items: center;
+    transition: color 0.1s;
+    flex-shrink: 0;
+  }
+  .kyd-icon-btn:hover { color: #e08080; }
+
+  .kyd-history-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .kyd-text-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  .kyd-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .kyd-sidebar {
+    flex-shrink: 0;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kyd-main {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .kyd-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .kyd-layout { flex-direction: column; }
+    .kyd-sidebar { width: 100%; }
+  }
+`;
+
+export default function KillYourDarlings() {
+  const [form, setForm]               = useState(emptyForm());
+  const [attachment, setAttachment]   = useState(null);
+  const [dragOver, setDragOver]       = useState(false);
+  const [fileError, setFileError]     = useState(null);
+  const [loading, setLoading]         = useState(false);
+  const [error, setError]             = useState(null);
+  const [verdict, setVerdict]         = useState(null);
+  const [history, setHistory]         = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const [viewingId, setViewingId]     = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await window.storage.get("jury-history", false);
+        if (res && res.value) setHistory(JSON.parse(res.value));
+      } catch (e) {}
+    })();
+  }, []);
+
+  function updateField(key, value) {
+    setForm(prev => ({ ...prev, [key]: value }));
+  }
+
+  async function persistHistory(next) {
+    setHistory(next);
+    try { await window.storage.set("jury-history", JSON.stringify(next), false); } catch (e) {}
+  }
+
+  async function handleFile(file) {
+    setFileError(null);
+    const kind = SUPPORTED_TYPES[file.type];
+    if (!kind) { setFileError(`${file.name} needs to be exported as a PDF or image first.`); return; }
+    try {
+      const data = await readFileAsBase64(file);
+      setAttachment({ name: file.name, mediaType: file.type, kind, data });
+    } catch (e) { setFileError("Could not read that file. Try again."); }
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  }
+
+  function onFileInput(e) {
+    const file = e.target.files[0];
+    if (file) handleFile(file);
+    e.target.value = "";
+  }
+
+  async function handleSubmit() {
+    if (!form.title.trim() || (!form.brief.trim() && !attachment)) {
+      setError("Give the jury a title and at least a written pitch or an attached file.");
+      return;
+    }
+    setError(null);
+    setLoading(true);
+    setVerdict(null);
+    setViewingId(null);
+
+    try {
+      const today = new Date().toISOString().split("T")[0];
+      const briefBlock = form.brief.trim()
+        ? "\n\nBRIEF:\n" + form.brief.trim()
+        : "\n\nNo written brief. Judge from the attached file.";
+
+      const prompt = CANNES_CONTEXT +
+        "\n\nTODAY'S DATE: " + today +
+        "\n\nIDEA TITLE: " + form.title.trim() +
+        briefBlock +
+        "\n\nRespond with ONLY the JSON object described above.";
+
+      const text = await callJury(prompt, attachment);
+      const parsed = parseJuryJSON(text);
+      setVerdict(parsed);
+
+      const entry = {
+        id: Date.now().toString(),
+        date: new Date().toISOString(),
+        form: { ...form },
+        attachmentName: attachment?.name || null,
+        verdict: parsed
+      };
+      persistHistory([entry, ...history].slice(0, 30));
+    } catch (err) {
+      setError("The jury's notes didn't come through cleanly. Try again, it usually sorts itself out.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function startNewIdea() {
+    setForm(emptyForm());
+    setAttachment(null);
+    setFileError(null);
+    setVerdict(null);
+    setError(null);
+    setViewingId(null);
+  }
+
+  function viewHistoryEntry(entry) {
+    setForm(entry.form);
+    setAttachment(null);
+    setVerdict(entry.verdict);
+    setViewingId(entry.id);
+    setError(null);
+    setShowHistory(false);
+  }
+
+  function deleteHistoryEntry(id, e) {
+    e.stopPropagation();
+    persistHistory(history.filter(h => h.id !== id));
+  }
+
+  const FileIcon = attachment ? getFileIcon(attachment.mediaType) : FileText;
+
+  return (
+    <>
+      <style>{CSS}</style>
+      <div className="kyd">
+        <div style={{ maxWidth: "960px", margin: "0 auto" }}>
+
+          {/* ── Header ── */}
+          <div style={{ marginBottom: "44px" }}>
+            <h1 className="kyd-serif" style={{
+              fontSize: "clamp(2.2rem, 6vw, 3.8rem)",
+              fontWeight: 900,
+              color: "#e8b84b",
+              lineHeight: 1.05,
+              letterSpacing: "-0.01em",
+              marginBottom: "14px"
+            }}>
+              Kill Your Darlings
+            </h1>
+            <div style={{ width: "36px", height: "2px", background: "#c9993a", marginBottom: "16px" }} />
+            <p className="kyd-serif" style={{
+              fontStyle: "italic",
+              color: "#8a7a58",
+              fontSize: "1.05rem",
+              lineHeight: 1.55
+            }}>
+              The 2026 Cannes jury will. Better to hear it now.
+            </p>
+            <p style={{
+              fontSize: "11px",
+              color: "#3a2e1c",
+              marginTop: "18px",
+              letterSpacing: "0.1em",
+              textTransform: "uppercase"
+            }}>
+              2026 Cannes Lions · Jury simulation · Entries closed 9 April
+            </p>
+          </div>
+
+          {/* ── Two-column layout ── */}
+          <div className="kyd-layout">
+
+            {/* ── Sidebar: form + history ── */}
+            <div className="kyd-sidebar">
+
+              {/* Form card */}
+              <div className="kyd-surface" style={{ padding: "24px" }}>
+
+                {/* Title */}
+                <div style={{ marginBottom: "24px" }}>
+                  <div className="kyd-label" style={{ marginBottom: "10px" }}>Name the idea</div>
+                  <input
+                    className="kyd-input"
+                    value={form.title}
+                    onChange={e => updateField("title", e.target.value)}
+                    placeholder="What's it called?"
+                  />
+                </div>
+
+                <div className="kyd-divider" style={{ marginBottom: "24px" }} />
+
+                {/* Brief */}
+                <div style={{ marginBottom: "24px" }}>
+                  <div className="kyd-label" style={{ marginBottom: "10px" }}>Pitch it</div>
+                  <textarea
+                    className="kyd-textarea"
+                    value={form.brief}
+                    onChange={e => updateField("brief", e.target.value)}
+                    placeholder={"The insight. The idea. The execution.\nAny results worth bragging about.\n\nOne field. No templates."}
+                    rows={8}
+                  />
+                </div>
+
+                <div className="kyd-divider" style={{ marginBottom: "24px" }} />
+
+                {/* Upload */}
+                <div style={{ marginBottom: "24px" }}>
+                  <div className="kyd-label" style={{ marginBottom: "6px" }}>Or attach the work</div>
+                  <p style={{ fontSize: "12px", color: "#4a3a22", marginBottom: "12px" }}>
+                    PDF or image. Decks and videos need to be exported to PDF first.
+                  </p>
+
+                  {!attachment ? (
+                    <div
+                      className={`kyd-drop${dragOver ? " kyd-drop-over" : ""}`}
+                      onDragOver={e => { e.preventDefault(); setDragOver(true); }}
+                      onDragLeave={() => setDragOver(false)}
+                      onDrop={onDrop}
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <Upload style={{ width: "18px", height: "18px", color: "#6b5a3a", display: "block", margin: "0 auto 10px" }} />
+                      <p style={{ fontSize: "13px", color: "#8a7a58", marginBottom: "4px" }}>Drop it here, or click to browse</p>
+                      <p style={{ fontSize: "11px", color: "#4a3a22" }}>PDF, JPG, PNG, WebP</p>
+                      <input ref={fileInputRef} type="file" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp" onChange={onFileInput} style={{ display: "none" }} />
+                    </div>
+                  ) : (
+                    <div className="kyd-attachment">
+                      <FileIcon style={{ width: "16px", height: "16px", color: "#c9993a", flexShrink: 0 }} />
+                      <span style={{ fontSize: "13px", color: "#ece0c4", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {attachment.name}
+                      </span>
+                      <button className="kyd-icon-btn" onClick={() => { setAttachment(null); setFileError(null); }}>
+                        <X style={{ width: "14px", height: "14px" }} />
+                      </button>
+                    </div>
+                  )}
+
+                  {fileError && <p style={{ fontSize: "12px", color: "#e08080", marginTop: "8px" }}>{fileError}</p>}
+                </div>
+
+                {error && (
+                  <div className="kyd-error" style={{ marginBottom: "16px" }}>
+                    <AlertCircle style={{ width: "14px", height: "14px", flexShrink: 0, marginTop: "1px" }} />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                <button className="kyd-btn-primary" onClick={handleSubmit} disabled={loading}>
+                  {loading
+                    ? <><Loader2 style={{ width: "15px", height: "15px", animation: "kyd-spin 1s linear infinite" }} /> The jury is deliberating</>
+                    : <><Send style={{ width: "15px", height: "15px" }} /> Face the jury</>
+                  }
+                </button>
+
+                {(verdict || viewingId) && (
+                  <button className="kyd-btn-ghost" onClick={startNewIdea} style={{ marginTop: "10px" }}>
+                    <RefreshCw style={{ width: "14px", height: "14px" }} /> Start over
+                  </button>
+                )}
+              </div>
+
+              {/* History */}
+              <div className="kyd-surface" style={{ padding: "16px" }}>
+                <button className="kyd-history-toggle" onClick={() => setShowHistory(s => !s)}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#8a7a58" }}>
+                    <History style={{ width: "14px", height: "14px" }} />
+                    Past verdicts ({history.length})
+                  </span>
+                  <span style={{ fontSize: "11px", color: "#4a3a22" }}>{showHistory ? "Hide" : "Show"}</span>
+                </button>
+
+                {showHistory && (
+                  <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                    {history.length === 0 && <p style={{ fontSize: "12px", color: "#4a3a22" }}>Nothing judged yet.</p>}
+                    {history.map(h => (
+                      <div key={h.id} className="kyd-history-item" onClick={() => viewHistoryEntry(h)}>
+                        <div style={{ overflow: "hidden" }}>
+                          <p style={{ fontSize: "13px", color: "#ece0c4", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{h.form?.title}</p>
+                          <p style={{ fontSize: "11px", color: "#4a3a22", marginTop: "2px" }}>
+                            {new Date(h.date).toLocaleDateString()}{h.attachmentName ? " · file" : ""}
+                          </p>
+                        </div>
+                        <button className="kyd-icon-btn" onClick={e => deleteHistoryEntry(h.id, e)}>
+                          <Trash2 style={{ width: "14px", height: "14px" }} />
+                        </button>
+                      </div>
+                    ))}
+                    {history.length > 0 && (
+                      confirmClear ? (
+                        <div style={{ display: "flex", gap: "12px", marginTop: "4px" }}>
+                          <button className="kyd-text-btn" style={{ color: "#e08080" }} onClick={() => { persistHistory([]); setConfirmClear(false); }}>Confirm clear all</button>
+                          <button className="kyd-text-btn" style={{ color: "#4a3a22" }} onClick={() => setConfirmClear(false)}>Cancel</button>
+                        </div>
+                      ) : (
+                        <button className="kyd-text-btn" style={{ color: "#4a3a22", marginTop: "4px" }} onClick={() => setConfirmClear(true)}>Clear all history</button>
+                      )
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* ── Main: verdict panel ── */}
+            <div className="kyd-main">
+
+              {/* Empty state */}
+              {!verdict && !loading && (
+                <div style={{
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                  textAlign: "center", background: "#1a1410", border: "1px solid #2e2518",
+                  borderRadius: "10px", padding: "72px 32px", minHeight: "320px"
+                }}>
+                  <div style={{ width: "32px", height: "1px", background: "#2e2518", marginBottom: "24px" }} />
+                  <p className="kyd-serif" style={{ fontStyle: "italic", color: "#4a3a22", fontSize: "1.05rem", lineHeight: 1.65 }}>
+                    Submit something worth arguing about.
+                  </p>
+                </div>
+              )}
+
+              {/* Loading state */}
+              {loading && (
+                <div style={{
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                  textAlign: "center", background: "#1a1410", border: "1px solid #2e2518",
+                  borderRadius: "10px", padding: "72px 32px", minHeight: "320px"
+                }}>
+                  <Loader2 style={{ width: "26px", height: "26px", color: "#c9993a", animation: "kyd-spin 1s linear infinite", marginBottom: "22px" }} />
+                  <p className="kyd-serif" style={{ fontStyle: "italic", color: "#8a7a58", fontSize: "1rem" }}>
+                    The jury is deliberating.
+                  </p>
+                  <p style={{ fontSize: "12px", color: "#4a3a22", marginTop: "8px" }}>
+                    They've probably already made up their minds.
+                  </p>
+                </div>
+              )}
+
+              {/* Results */}
+              {verdict && !loading && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+
+                  {viewingId && (
+                    <p style={{ fontSize: "12px", color: "#4a3a22" }}>
+                      Saved verdict. Edit on the left and resubmit for a fresh read.
+                    </p>
+                  )}
+
+                  {/* Headline card */}
+                  <div className="kyd-surface" style={{ padding: "22px 26px" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "12px" }}>
+                      <div className="kyd-label">The verdict</div>
+                      {verdict.is_prototype && (
+                        <span style={{
+                          fontSize: "11px", color: "#6b5a3a", background: "#1e180c",
+                          border: "1px solid #3a2e1c", borderRadius: "4px",
+                          padding: "3px 8px", letterSpacing: "0.06em", flexShrink: 0
+                        }}>
+                          idea only, no results
+                        </span>
+                      )}
+                    </div>
+                    <p className="kyd-serif" style={{ fontWeight: 700, fontSize: "1.2rem", color: "#ece0c4", lineHeight: 1.45 }}>
+                      {verdict.headline_verdict}
+                    </p>
+                  </div>
+
+                  {(!verdict.lions || verdict.lions.length === 0) && (
+                    <p style={{ fontSize: "13px", color: "#6b5a3a" }}>This saved verdict used an older format. Resubmit for a fresh read.</p>
+                  )}
+
+                  {/* Lion cards */}
+                  <div className="kyd-cards-grid">
+                    {verdict.lions?.map((lion, i) => {
+                      const s = getVerdictStyle(lion.verdict);
+                      const quote = lion.quote || lion.judge_note;
+                      return (
+                        <div key={i} className="kyd-verdict-card" style={{ borderLeft: `3px solid ${s.border}` }}>
+
+                          {/* Card header */}
+                          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                              {lion.fit === "stretch"
+                                ? <Sparkles style={{ width: "12px", height: "12px", color: "#6b5a3a", flexShrink: 0 }} />
+                                : <Target style={{ width: "12px", height: "12px", color: "#6b5a3a", flexShrink: 0 }} />
+                              }
+                              <span style={{ fontWeight: 700, fontSize: "14px", color: "#ece0c4" }}>{lion.name}</span>
+                            </div>
+                            <span style={{
+                              padding: "3px 10px", borderRadius: "4px",
+                              fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em",
+                              border: `1px solid ${s.border}`, background: s.bg, color: s.text, flexShrink: 0
+                            }}>
+                              {lion.verdict || "..."}
+                            </span>
+                          </div>
+
+                          {/* Quote */}
+                          {quote && (
+                            <div style={{ borderLeft: "2px solid #2e2518", paddingLeft: "14px" }}>
+                              <p className="kyd-serif" style={{
+                                fontStyle: "italic", fontSize: "14px",
+                                color: "#c8b898", lineHeight: 1.65, marginBottom: "8px"
+                              }}>
+                                "{quote}"
+                              </p>
+                              {lion.jury_president && (
+                                <p style={{ fontSize: "11px", color: "#6b5a3a" }}>
+                                  — {lion.jury_president}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {/* How to win bigger */}
+                          {lion.needs_to_win && lion.needs_to_win.length > 0 && (
+                            <div>
+                              <div className="kyd-label" style={{ marginBottom: "10px" }}>How to win bigger</div>
+                              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                                {lion.needs_to_win.map((n, j) => (
+                                  <p key={j} style={{ fontSize: "13px", color: "#c8b898", lineHeight: 1.6 }}>
+                                    <span style={{ color: "#6b5a3a" }}>Gap: </span>{n.gap}.{" "}
+                                    <span style={{ color: "#6b5a3a" }}>Fix: </span>{n.fix}
+                                  </p>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Improvement plan */}
+                  {verdict.improvement_plan && verdict.improvement_plan.length > 0 && (
+                    <div style={{
+                      background: "#1a1410",
+                      border: "1px solid #2e2518",
+                      borderTop: "3px solid #c9993a",
+                      borderRadius: "10px",
+                      padding: "22px 24px"
+                    }}>
+                      <div className="kyd-label" style={{ marginBottom: "18px" }}>The plan</div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                        {verdict.improvement_plan.map((item, i) => (
+                          <div key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
+                            <span style={{
+                              flexShrink: 0,
+                              width: "24px",
+                              height: "24px",
+                              borderRadius: "50%",
+                              border: "1px solid #4a3a22",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontSize: "11px",
+                              fontWeight: 700,
+                              color: "#c9993a",
+                              marginTop: "1px"
+                            }}>
+                              {item.step || i + 1}
+                            </span>
+                            <div>
+                              <p style={{ fontSize: "14px", fontWeight: 600, color: "#ece0c4", lineHeight: 1.4, marginBottom: "4px" }}>
+                                {item.action}
+                              </p>
+                              {item.rationale && (
+                                <p style={{ fontSize: "13px", color: "#8a7a58", lineHeight: 1.6 }}>
+                                  {item.rationale}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Legend + disclaimer */}
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "11px", color: "#3a2e1c" }}>
+                      <Target style={{ width: "11px", height: "11px" }} /> direct fit
+                    </span>
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "11px", color: "#3a2e1c" }}>
+                      <Sparkles style={{ width: "11px", height: "11px" }} /> stretch fit
+                    </span>
+                  </div>
+
+                  <p style={{ fontSize: "11px", color: "#3a2e1c", fontStyle: "italic", lineHeight: 1.65 }}>
+                    This channels the real 2026 jury presidents' likely standards based on their public role and background, not an official Cannes Lions assessment.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
